@@ -1,0 +1,342 @@
+:root {
+    --purple-yape: #7424b5;
+    --purple-dark: #4b0e82;
+    --purple-light: #9d4edd;
+    --cyan-yape: #25dfc3;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.phone-container {
+    width: 375px;
+    height: 712px;
+    background: var(--purple-yape);
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 4px solid #333;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.top-bar {
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+.brand-small {
+    font-size: 28px;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+/* PANTALLA 1: SPLASH */
+.splash {
+    justify-content: center;
+    background: linear-gradient(135deg, var(--purple-yape), var(--purple-dark));
+    cursor: pointer;
+}
+.splash .logo {
+    background: var(--cyan-yape);
+    color: var(--purple-yape);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.splash .brand {
+    font-size: 55px;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 10px;
+}
+.loading-text {
+    margin-top: 100px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+.progress-bar {
+    width: 60%;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+.progress {
+    width: 0%;
+    height: 100%;
+    background: var(--cyan-yape);
+    animation: load 2.5s forwards;
+}
+@keyframes load { to { width: 100%; } }
+
+/* PANTALLA 2: NOTIFICACIÓN */
+.notification-screen {
+    background: var(--purple-dark);
+}
+.notification-card {
+    background: var(--white);
+    color: #333;
+    width: 90%;
+    border-radius: 20px;
+    padding: 30px 20px;
+    margin-top: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.bell-icon {
+    font-size: 40px;
+    background: var(--purple-yape);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    position: relative;
+}
+.badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--cyan-yape);
+    color: var(--purple-yape);
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.notification-card h3 { color: var(--purple-yape); margin-bottom: 10px;}
+.notification-card p { font-size: 16px; margin-bottom: 25px; line-height: 1.4;}
+.notification-card button {
+    background: var(--purple-yape);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* PANTALLA 3: PROCESANDO */
+.processing { background: var(--purple-dark); justify-content: center; }
+.circle-loader {
+    width: 120px;
+    height: 120px;
+    border: 6px solid rgba(255,255,255,0.1);
+    border-top: 6px solid var(--cyan-yape);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin 1s linear infinite;
+    margin-bottom: 30px;
+}
+.circle-loader .currency {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    animation: unspin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes unspin { to { transform: rotate(-360deg); } }
+
+/* PANTALLA 4: COMPROBANTE */
+.receipt { background: #f4f5f7; color: #333; }
+.receipt .brand-small { color: var(--purple-yape); margin-bottom: 15px;}
+.receipt-card {
+    background: white;
+    width: 100%;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.success-icon {
+    background: var(--cyan-yape);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+}
+.receipt h2 { font-size: 20px; color: #111; }
+.date { font-size: 12px; color: #777; margin-bottom: 20px; }
+.amount-box { margin-bottom: 20px; }
+.amount-box .label { font-size: 12px; color: #777; }
+.amount-box .amount { font-size: 28px; color: var(--purple-yape); margin: 5px 0; }
+.amount-box .sub { font-size: 12px; color: #55px; }
+.details { text-align: left; border-top: 1px dashed #ccc; padding-top: 15px; margin-bottom: 20px;}
+.details p { margin-bottom: 12px; font-size: 14px;}
+.details span { display: block; font-size: 11px; color: #777; }
+.btn-continue {
+    background: var(--purple-yape);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* PANTALLA 5: INVITACIÓN */
+.invitation { background: linear-gradient(to bottom, #59169a, #2b0652); }
+.invitation h2 { margin-top: 10px; font-size: 24px; }
+.profile-frame {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid var(--cyan-yape);
+    overflow: hidden;
+    margin: 25px 0;
+    box-shadow: 0 0 20px var(--cyan-yape);
+}
+.profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+.name { font-size: 32px; font-style: italic; }
+.tag { background: var(--cyan-yape); color: var(--purple-dark); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px; margin: 10px 0; }
+.special-day { font-size: 18px; font-weight: bold; margin-bottom: 30px; }
+.event-info { text-align: left; width: 85%; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; font-size: 15px; line-height: 1.8; margin-bottom: 25px;}
+.btn-action { background: var(--cyan-yape); color: var(--purple-dark); border: none; width: 85%; padding: 12px; border-radius: 25px; font-weight: bold; font-size: 16px; cursor: pointer; }
+
+/* PANTALLA 6: CONFIGURACIÓN DEL CONTENEDOR DE QR REAL DE YAPE */
+.qr-screen { 
+    background: var(--purple-yape); 
+}
+.heart-icon { 
+    font-size: 35px; 
+    background: white; 
+    width: 55px; 
+    height: 55px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    margin-bottom: 10px;
+}
+.gift-text { 
+    font-size: 13px; 
+    opacity: 0.9; 
+    margin: 5px 20px 15px; 
+    line-height: 1.4; 
+}
+
+/* Tarjeta contenedora blanca del QR */
+.qr-container-yape { 
+    background: white; 
+    color: #333; 
+    width: 85%; 
+    border-radius: 24px; 
+    padding: 20px 15px 15px; 
+    margin-bottom: 20px; 
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.qr-title { 
+    font-weight: bold; 
+    font-size: 15px;
+    margin-bottom: 10px; 
+}
+.qr-wrapper {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+/* Estilo para que tu QR calce y se centre perfectamente */
+.qr-code { 
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Pestaña Turquesa "Paga aquí con Yape" */
+.paga-aqui-tag {
+    background: #00caae;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: -10px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+.qr-number { 
+    font-size: 13px; 
+    color: #666; 
+    font-weight: bold; 
+    margin-top: 12px;
+}
+
+/* Botón de Confirmación */
+.btn-confirm { 
+    background: var(--cyan-yape); 
+    color: var(--purple-dark); 
+    border: none; 
+    width: 85%; 
+    padding: 14px; 
+    border-radius: 12px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+/* PANTALLA 7: FINAL */
+.final-screen { background: linear-gradient(135deg, #4b0e82, #7424b5); justify-content: center; }
+.confetti-content h1 { font-size: 42px; margin-bottom: 10px; font-style: italic; }
+.confetti-content p { font-size: 18px; opacity: 0.8; }
+.confetti-content h2 { font-size: 28px; color: var(--cyan-yape); margin-top: 5px; }
