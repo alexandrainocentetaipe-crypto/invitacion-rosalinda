@@ -1,18 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Intentar reproducir el sonido al cargar el sistema
-    reproducirSonidoYape();
-
-    // Respaldo: los navegadores exigen un clic del usuario para permitir sonidos.
-    // Al tocar cualquier parte de la pantalla de carga, sonará si fue bloqueado al inicio.
-    document.getElementById("screen-1").addEventListener("click", () => {
-        reproducirSonidoYape();
-    });
+    // Respaldo: Si el usuario toca la pantalla de carga (screen-1), sonará el Yape.
+    const screen1 = document.getElementById("screen-1");
+    if (screen1) {
+        screen1.addEventListener("click", () => {
+            reproducirSonidoYape();
+        });
+    }
 
     // Simular tiempo de carga del Splash (Pantalla 1 -> Pantalla 2)
     setTimeout(() => {
         nextScreen(2);
-        // Volver a forzar el sonido al cambiar de pantalla
-        reproducirSonidoYape();
     }, 2500); 
 });
 
@@ -21,7 +18,7 @@ function reproducirSonidoYape() {
     if (audio) {
         audio.currentTime = 0; // Reinicia el audio a cero por si se vuelve a llamar
         audio.play().catch(error => {
-            console.log("Audio en espera de interacción de usuario.");
+            console.log("El navegador bloqueó el audio. Requiere más interacción del usuario.", error);
         });
     }
 }
@@ -46,7 +43,8 @@ function nextScreen(screenNumber) {
     }
 }
 
-// CORREGIDO: No abre app externa, solo salta al paso final
+// Modificado para que reproduzca el sonido de Yape al hacer clic en el botón
 function confirmarAsistencia() {
-    nextScreen(7);
+    reproducirSonidoYape(); // Suena el Yape inmediatamente al dar clic
+    nextScreen(7);          // Salta a la pantalla final de agradecimiento
 }
